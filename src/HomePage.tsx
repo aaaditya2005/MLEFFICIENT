@@ -1,0 +1,143 @@
+import { useEffect, useState } from "react";
+import AboutSection from "./AboutSection";
+import EventScheduleSection from "./EventScheduleSection";
+import HeroSection from "./HeroSection";
+import NeuralBackground from "./NeuralBackground";
+import PastEventsSection from "./PastEventsSection";
+import ProblemStatementsSection from "./ProblemStatementsSection";
+import RegistrationSection from "./RegistrationSection";
+import SiteFooter from "./SiteFooter";
+import SiteHeader from "./SiteHeader";
+import {
+  dateAtOffset,
+  defaultSchedule,
+  formatLongDate,
+  loadConfig,
+  mergeConfig,
+  type RegistrationStatus,
+} from "./siteConfig";
+
+export default function HomePage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [config, setConfig] = useState(loadConfig);
+  const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/config")
+      .then((response) => response.ok ? response.json() : {})
+      .then((savedConfig) => setConfig(mergeConfig(savedConfig)))
+      .catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("visible"));
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  const registrationStart = new Date(config.registrationStart);
+  const registrationEnd = new Date(config.registrationEnd);
+  const resultsAnnouncement = new Date(config.resultsAnnouncement);
+  const dayZeroDate = dateAtOffset(config.firstDayDate, -1);
+  const firstDayDate = new Date(`${config.firstDayDate}T00:00:00`);
+  const secondDayDate = new Date(`${config.secondDayDate}T00:00:00`);
+  const eventStart = new Date(dayZeroDate);
+  eventStart.setHours(19, 0, 0, 0);
+
+  const schedule = defaultSchedule.map((day) => ({
+    ...day,
+    date: formatLongDate(day.offset === -1 ? dayZeroDate : day.offset === 0 ? firstDayDate : secondDayDate),
+  }));
+  const eventDateLabel = `${dayZeroDate.toLocaleDateString("en-IN", { day: "numeric", month: "short" })} - ${secondDayDate.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}`;
+
+  const hasRegistrationLink = /^https?:\/\//.test(config.googleFormUrl);
+  const registrationStatus: RegistrationStatus = !hasRegistrationLink
+    ? "soon"
+    : config.registrationMode === "open"
+      ? "open"
+      : config.registrationMode === "closed"
+        ? "closed"
+        : now < registrationStart.getTime()
+          ? "upcoming"
+          : now <= registrationEnd.getTime()
+            ? "open"
+            : "closed";
+  const registrationStatusMessage = getRegistrationStatusMessage(
+    registrationStatus,
+    config.registrationMode,
+    registrationStart,
+    registrationEnd,
+  );
+
+  const register = () => {
+    if (registrationStatus === "open") window.open(config.googleFormUrl, "_blank", "noopener,noreferrer");
+    else document.getElementById("register")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const navigateTo = (sectionId: string) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    setMenuOpen(false);
+  };
+
+  return (
+    <div className="site">
+      <NeuralBackground />
+      <SiteHeader
+        edition={config.edition}
+        menuOpen={menuOpen}
+        onToggleMenu={() => setMenuOpen((isOpen) => !isOpen)}
+        onNavigate={navigateTo}
+      />
+      <main>
+        <HeroSection
+          edition={config.edition}
+          eventDateLabel={eventDateLabel}
+          eventStart={eventStart}
+          registrationStatusMessage={registrationStatusMessage}
+          onRegister={register}
+          onViewTimeline={() => navigateTo("timeline")}
+        />
+        <AboutSection config={config} />
+        <PastEventsSection config={config} />
+        <EventScheduleSection schedule={schedule} resultsAnnouncement={resultsAnnouncement} />
+        <ProblemStatementsSection statements={config.problemStatements} />
+        <RegistrationSection
+          edition={config.edition}
+          status={registrationStatus}
+          statusMessage={registrationStatusMessage}
+          firstDayDate={firstDayDate}
+          location={config.location}
+          onRegister={register}
+        />
+      </main>
+      <SiteFooter edition={config.edition} location={config.location} onNavigate={navigateTo} />
+    </div>
+  );
+}
+
+function getRegistrationStatusMessage(
+  status: RegistrationStatus,
+  mode: "automatic" | "open" | "closed",
+  start: Date,
+  end: Date,
+) {
+  if (status === "soon") return "Registration will start soon. Stay tuned.";
+  if (status === "upcoming") {
+    return `Registration opens on ${start.toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" })}.`;
+  }
+  if (status === "closed") {
+    return mode === "closed"
+      ? "Registration has been closed by the event team."
+      : `Registration closed on ${end.toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" })}.`;
+  }
+  return mode === "open"
+    ? "Registration is open."
+    : `Registration closes on ${end.toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" })}.`;
+}

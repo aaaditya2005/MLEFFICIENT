@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
 
 const cookieName = "ml_efficient_admin";
+const configBlobName = "ml-efficient-site-config.json";
 
 function send(response, status, value, extraHeaders = {}) {
   response.status(status);
@@ -60,12 +61,55 @@ function isAuthenticated(request) {
   }
 }
 
+async function loadStoredConfig() {
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  if (!token) return {};
+
+  const listUrl = new URL("https://blob.vercel-storage.com/");
+  listUrl.searchParams.set("prefix", configBlobName);
+  const listResponse = await fetch(listUrl, {
+    headers: { Authorization: `Bearer ${token}`, "x-api-version": "7" },
+  });
+  if (!listResponse.ok) throw new Error("Unable to read event config from Blob storage");
+  const { blobs = [] } = await listResponse.json();
+  const configBlob = blobs
+    .filter((blob) => blob.pathname.startsWith(configBlobName))
+    .sort((left, right) => new Date(right.uploadedAt).getTime() - new Date(left.uploadedAt).getTime())[0];
+  if (!configBlob) return {};
+
+  const configResponse = await fetch(configBlob.url);
+  if (!configResponse.ok) throw new Error("Unable to download event config from Blob storage");
+  return configResponse.json();
+}
+
+async function saveStoredConfig(config) {
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  if (!token) return false;
+
+  const saveResponse = await fetch(`https://blob.vercel-storage.com/${configBlobName}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "x-api-version": "7",
+      "x-content-type": "application/json",
+      "x-add-random-suffix": "1",
+    },
+    body: JSON.stringify(config),
+  });
+  if (!saveResponse.ok) throw new Error("Unable to save event config to Blob storage");
+  return true;
+}
+
 export default async function handler(request, response) {
   const url = new URL(request.url, "http://localhost");
   const path = url.pathname.replace(/^\/api\/?/, "").replace(/\/$/, "") || "root";
 
   if (path === "config" && request.method === "GET") {
-    return send(response, 200, {});
+    try {
+      return send(response, 200, await loadStoredConfig());
+    } catch {
+      return send(response, 503, { error: "Event configuration storage is unavailable." });
+    }
   }
 
   if (path === "auth/me" && request.method === "GET") {
@@ -102,10 +146,13 @@ export default async function handler(request, response) {
   if (path === "config" && request.method === "PUT") {
     if (!isAuthenticated(request)) return send(response, 401, { error: "Authentication required" });
     try {
-      await readBody(request);
-      return send(response, 503, { error: "Persistent configuration storage is not configured." });
+      const config = await readBody(request);
+      if (!await saveStoredConfig(config)) {
+        return send(response, 503, { error: "Persistent configuration storage is not configured." });
+      }
+      return send(response, 200, { saved: true });
     } catch (error) {
-      return send(response, 400, { error: error.message });
+      return send(response, 503, { error: error.message });
     }
   }
 
