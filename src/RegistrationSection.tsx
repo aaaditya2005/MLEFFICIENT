@@ -21,7 +21,7 @@ export default function RegistrationSection({
   return (
     <section className="section reveal register-section" id="register">
       <div className="section-heading">
-        <h2>Register for <em>ML Efficient {edition}</em></h2>
+        <h2 className="doom-heading">Register for <em>ML Efficient {edition}</em></h2>
       </div>
       {status === "open" ? (
         <div className="registration-card open-card">

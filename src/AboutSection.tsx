@@ -1,4 +1,5 @@
 import { BrainCircuit, Bot, Cpu, Zap } from "lucide-react";
+import ScrollVelocity from "./ScrollVelocity";
 import type { SiteConfig } from "./siteConfig";
 
 const featureIcons = {
@@ -55,11 +56,22 @@ export default function AboutSection({ config }: AboutSectionProps) {
       <section className="topics-section section reveal">
         <div className="topics-shell glass-panel">
           <h3>Topics Covered</h3>
-          <div className="topics">
-            {config.topics.map((topic) => (
-              <span key={topic}>{topic}</span>
-            ))}
-          </div>
+          <ScrollVelocity
+            texts={[
+              config.topics.join("  ·  "),
+              [...config.topics].reverse().join("  ·  "),
+            ]}
+            velocity={55}
+            separator="·"
+            gap={24}
+            fadeEdges
+            pauseOnHover
+            outlineAlternate
+            skewWithVelocity={3}
+            draggable
+            scrollerClassName="scroller topics-velocity-scroller"
+            className="topics-velocity-item"
+          />
         </div>
       </section>
     </>

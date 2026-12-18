@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Teko:wght@600;700&display=swap');
 
+@font-face {
+  font-family: "doOmzday FV";
+  src: url("/assets/doOmzday FV.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg-void: #04070f;
   --bg-surface: rgba(11, 18, 34, 0.58);
@@ -61,11 +69,12 @@ button { cursor: pointer; }
   z-index: 40;
   transform-origin: left center;
   transform: scaleX(var(--scroll-progress, 0));
-  background: linear-gradient(90deg, var(--cyan), var(--amber), #ff3b45);
-  box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+  background: linear-gradient(90deg, #00e676, var(--cyan));
+  box-shadow: 0 0 12px rgba(0, 230, 118, 0.45);
   pointer-events: none;
 }
 .neural-background { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .56; }
+.particle-rays-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .55; }
 .navbar, main, footer { position: relative; z-index: 2; }
 
 .glass-panel {
@@ -200,7 +209,7 @@ button { cursor: pointer; }
 
 /* Doomsday Typography */
 .doom-title {
-  font-family: "Teko", sans-serif;
+  font-family: "doOmzday FV", "Teko", sans-serif;
   font-weight: 700;
   font-size: clamp(64px, 8vw, 108px);
   line-height: 0.88;
@@ -252,19 +261,21 @@ button { cursor: pointer; }
   background-clip: text;
   -webkit-background-clip: text;
 }
-.doom-heading {
-  font-family: "Teko", sans-serif;
+.doom-heading,
+.section-heading h2 {
+  font-family: "doOmzday FV", "Teko", sans-serif;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
-  line-height: 0.96;
+  letter-spacing: 1.6px;
+  line-height: 1.02;
 }
 .gradient-text, em {
   font-style: normal;
   color: transparent;
-  background: linear-gradient(90deg, var(--cyan), #7b8cff, var(--amber));
+  background: linear-gradient(95deg, #00e676 0%, var(--cyan) 60%, #b8fff0 100%);
   background-clip: text;
   -webkit-background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(0, 230, 118, 0.22));
 }
 
 /* Hero */
@@ -417,8 +428,8 @@ button { cursor: pointer; }
   overflow: hidden;
   padding: 16px 8px 14px;
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(12, 22, 42, 0.75), rgba(4, 8, 18, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(14, 22, 40, 0.72), rgba(6, 10, 20, 0.88));
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
@@ -429,12 +440,12 @@ button { cursor: pointer; }
 .time-box::before {
   content: "";
   position: absolute;
-  left: 16%;
-  right: 16%;
+  left: 22%;
+  right: 22%;
   bottom: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan), var(--amber), transparent);
-  opacity: 0.65;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.55), transparent);
+  opacity: 0.75;
 }
 .time-box:hover {
   transform: translateY(-2px);
@@ -569,14 +580,19 @@ button { cursor: pointer; }
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
 }
-.time-box strong {
+.time-box strong,
+.countdown-counter {
   font-family: "JetBrains Mono", monospace;
-  color: var(--cyan);
+  color: #f4f8ff;
   font-size: clamp(26px, 3.2vw, 36px);
   line-height: 1;
-  text-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.14);
 }
-.time-box span {
+.countdown-counter.is-seconds {
+  color: var(--cyan);
+  text-shadow: 0 0 20px rgba(0, 229, 255, 0.35);
+}
+.time-box > span {
   margin-top: 8px;
   font-size: 11px;
   letter-spacing: 0.9px;
@@ -742,27 +758,32 @@ button { cursor: pointer; }
 
 .topics-section { padding-top: 0; padding-bottom: 64px; }
 .topics-shell {
-  padding: 26px 30px;
-  border-radius: 18px;
+  padding: 26px 0 28px;
+  border-radius: 20px;
   text-align: center;
+  overflow: hidden;
 }
 .topics-shell h3 {
   margin: 0 0 18px;
+  padding: 0 24px;
   color: #a9b6cf;
   font-family: "Chakra Petch", sans-serif;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
-}
-.topics { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
-.topics span {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 10px 18px;
-  border-radius: 999px;
   font-size: 13px;
-  font-weight: 600;
-  color: #e4eeff;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+}
+.topics-velocity-scroller {
+  font-family: "Teko", sans-serif !important;
+  font-size: clamp(30px, 4.2vw, 48px) !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase;
+  color: #eaf4ff;
+  padding: 4px 0;
+}
+.topics-velocity-item {
+  color: inherit;
 }
 
 /* Past Events */

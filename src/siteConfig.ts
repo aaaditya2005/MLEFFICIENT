@@ -96,7 +96,7 @@ export const defaultConfig: SiteConfig = {
   participantCount: "250+",
   aboutTitle: "What is ML Efficient 4.0?",
   aboutDescription: "A 2-day AI/ML workshop and hackathon by R&D Cell, CCA - NIT Durgapur, with an online Day 0 setup. Learn Python, ML, DL, RAG, and Agentic AI, then build in the hackathon.",
-  topics: ["Python", "Machine Learning", "Deep Learning", "RAG", "Agentic AI", "Hackathon"],
+  topics: ["Python", "Machine Learning", "Prompt Engineering", "RNN", "CNN", "Neural Networks", "Deep Learning", "RAG", "Agentic AI", "NLP", "Computer Vision",],
   aboutFeatures: [
     { title: "Python, ML & DL", description: "Practical foundations in Python, Machine Learning, and Deep Learning.", icon: "brain" },
     { title: "RAG & Agentic AI", description: "Build retrieval-augmented generation and agentic AI workflows.", icon: "bot" },

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import AboutSection from "./AboutSection";
 import EventScheduleSection from "./EventScheduleSection";
 import HeroSection from "./HeroSection";
-import NeuralBackground from "./NeuralBackground";
+import ParticleRays from "./ParticleRays";
 import PastEventsSection from "./PastEventsSection";
 import ProblemStatementsSection from "./ProblemStatementsSection";
 import RegistrationSection from "./RegistrationSection";
@@ -139,7 +139,18 @@ export default function HomePage() {
   return (
     <div className="site" ref={siteRef} onPointerMove={handlePointerMove}>
       <div className="scroll-progress-bar" aria-hidden="true" />
-      <NeuralBackground />
+      <div className="particle-rays-layer" aria-hidden="true">
+        <ParticleRays
+          color="#00e676"
+          particleColor="#69f0ae"
+          intensity={0.55}
+          spread={1.2}
+          length={1.15}
+          originX={0.5}
+          rayCount={12}
+          speed={0.9}
+        />
+      </div>
       <SiteHeader
         edition={config.edition}
         menuOpen={menuOpen}

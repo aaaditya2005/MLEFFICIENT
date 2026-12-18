@@ -11,16 +11,17 @@
   },
   "dependencies": {
     "@vitejs/plugin-react-swc": "latest",
-    "vite": "latest",
-    "typescript": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "lucide-react": "^0.468.0",
     "bcryptjs": "^3.0.3",
     "concurrently": "^9.2.1",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
-    "express-session": "^1.18.2"
+    "express-session": "^1.18.2",
+    "lucide-react": "^0.468.0",
+    "motion": "^12.43.0",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest"
   },
   "devDependencies": {
     "@types/react": "latest",
