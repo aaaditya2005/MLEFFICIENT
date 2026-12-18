@@ -31,7 +31,7 @@ export default function EventScheduleSection({ schedule, resultsAnnouncement }: 
       <div className="section-heading">
         <span>Mission Briefing</span>
         <h2 className="doom-heading">Event <em>Timeline</em></h2>
-        <p>An online evening setup followed by two days of hands-on workshops, project building, and hackathon evaluation.</p>
+        <p>Online Day 0 setup followed by two days of workshops and hackathon evaluation.</p>
       </div>
 
       <div className="timeline-filter" role="tablist" aria-label="Filter schedule by day">

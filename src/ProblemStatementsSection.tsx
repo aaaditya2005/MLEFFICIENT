@@ -11,8 +11,8 @@ export default function ProblemStatementsSection({ statements }: ProblemStatemen
     <section className="section reveal problem-statements" id="problem-statements">
       <div className="section-heading">
         <span>Hackathon</span>
-        <h2>Problem <em>Statements</em></h2>
-        <p>Statements will appear here when released by the event team.</p>
+        <h2 className="doom-heading">Problem <em>Statements</em></h2>
+        <p>Released here by the event team during the hackathon.</p>
       </div>
       {releasedStatements.length ? (
         <div className="problem-list">

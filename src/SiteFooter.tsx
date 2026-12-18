@@ -10,7 +10,7 @@ export default function SiteFooter({ edition, location, onNavigate }: SiteFooter
   return (
     <footer>
       <div className="footer-grid">
-        <div><h3>ML Efficient {edition}</h3><p>A student-focused AI/ML workshop and hackathon by R&amp;D Cell, CCA - NIT Durgapur.</p></div>
+        <div><h3>ML Efficient {edition}</h3><p>AI/ML workshop &amp; hackathon by R&amp;D Cell, CCA - NIT Durgapur.</p></div>
         <div>
           <h3>Quick Links</h3>
           <button onClick={() => onNavigate("about")}>About</button>

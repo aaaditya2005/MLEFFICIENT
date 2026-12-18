@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type MouseEvent } from "react";
-import { ArrowDown, Calendar, Clock3, ShieldAlert, Users } from "lucide-react";
+import { ArrowDown, Calendar, Clock3, Sparkles, Users } from "lucide-react";
 import Countdown from "./Countdown";
 
 type HeroSectionProps = {
@@ -84,7 +84,7 @@ export default function HeroSection({
       <div className="hero-grid">
         <div className="hero-content reveal visible">
           <div className="eyebrow">
-            <ShieldAlert size={14} />
+            <Sparkles size={14} />
             <span>R&amp;D Cell · CCA · NIT Durgapur</span>
           </div>
 

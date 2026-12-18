@@ -58,7 +58,7 @@ export const defaultSchedule: ScheduleDay[] = [
     offset: -1,
     format: "Online",
     sessions: [
-      { time: "7:00 PM - 9:00 PM", title: "Installation & AI/ML Basics", description: "Install the libraries and get oriented with the basic AI/ML pipeline.", icon: "setup" },
+      { time: "7:00 PM - 9:00 PM", title: "Installation & AI/ML Basics", description: "Set up required libraries and learn the core AI/ML pipeline.", icon: "setup" },
     ],
   },
   {
@@ -66,8 +66,8 @@ export const defaultSchedule: ScheduleDay[] = [
     offset: 0,
     format: "Offline",
     sessions: [
-      { time: "9:00 AM - 1:00 PM", title: "Machine Learning & Deep Learning Concepts", description: "Work through the core concepts and practical foundations of ML and DL.", icon: "brain" },
-      { time: "3:00 PM - 6:00 PM", title: "ML Projects & RAG Foundations", description: "Apply ML and DL concepts in hands-on projects, then explore the basics of RAG. Hackathon problem statements are released at the end of the session.", icon: "code" },
+      { time: "9:00 AM - 1:00 PM", title: "ML & Deep Learning", description: "Core concepts and hands-on foundations of ML and DL.", icon: "brain" },
+      { time: "3:00 PM - 6:00 PM", title: "ML Projects & RAG", description: "Build ML/DL projects and explore RAG. Problem statements release at session end.", icon: "code" },
     ],
   },
   {
@@ -75,9 +75,9 @@ export const defaultSchedule: ScheduleDay[] = [
     offset: 1,
     format: "Offline",
     sessions: [
-      { time: "9:00 AM - 12:00 PM", title: "RAG & Agentic AI Projects", description: "Build guided projects with RAG and agentic AI, completing the workshop learning before the afternoon hackathon.", icon: "bot" },
-      { time: "2:00 PM - 6:00 PM", title: "Hackathon Build Session", description: "Build and prepare your project for judging.", icon: "cpu" },
-      { time: "6:00 PM - 8:00 PM", title: "Project Evaluation", description: "Judges evaluate hackathon submissions.", icon: "award" },
+      { time: "9:00 AM - 12:00 PM", title: "RAG & Agentic AI", description: "Guided RAG and agentic AI projects ahead of the hackathon.", icon: "bot" },
+      { time: "2:00 PM - 6:00 PM", title: "Hackathon Build", description: "Build and finalize your project for judging.", icon: "cpu" },
+      { time: "6:00 PM - 8:00 PM", title: "Project Evaluation", description: "Live judging of hackathon submissions.", icon: "award" },
     ],
   },
 ];
@@ -95,18 +95,18 @@ export const defaultConfig: SiteConfig = {
   problemStatements: [],
   participantCount: "250+",
   aboutTitle: "What is ML Efficient 4.0?",
-  aboutDescription: "ML Efficient is a two-day workshop and hackathon organized by the R&D Cell, CCA - NIT Durgapur, with an online setup session on the evening before. Learn Python, Machine Learning, Deep Learning, RAG, and Agentic AI, then put your skills to work in the hackathon.",
+  aboutDescription: "A 2-day AI/ML workshop and hackathon by R&D Cell, CCA - NIT Durgapur, with an online Day 0 setup. Learn Python, ML, DL, RAG, and Agentic AI, then build in the hackathon.",
   topics: ["Python", "Machine Learning", "Deep Learning", "RAG", "Agentic AI", "Hackathon"],
   aboutFeatures: [
-    { title: "Python, ML & DL", description: "Build practical foundations in Python, Machine Learning, and Deep Learning.", icon: "brain" },
-    { title: "RAG & Agentic AI", description: "Explore retrieval-augmented generation and agentic AI workflows.", icon: "bot" },
-    { title: "Hackathon", description: "Apply what you learn to a project based on released problem statements.", icon: "cpu" },
-    { title: "Project Evaluation", description: "Present your work to judges and follow the results announcement online.", icon: "zap" },
+    { title: "Python, ML & DL", description: "Practical foundations in Python, Machine Learning, and Deep Learning.", icon: "brain" },
+    { title: "RAG & Agentic AI", description: "Build retrieval-augmented generation and agentic AI workflows.", icon: "bot" },
+    { title: "Hackathon", description: "Solve real problem statements in a focused build sprint.", icon: "cpu" },
+    { title: "Project Evaluation", description: "Demo to judges; results announced online.", icon: "zap" },
   ],
   pastEvents: [
-    { name: "ML Efficient 1.0", description: "Our inaugural edition introduced students to Machine Learning fundamentals, data preprocessing, and their first ML models.", registrations: "100+", image: "/assets/ml-efficient-1.0.jpe", tags: ["ML Fundamentals", "Data Science", "Python Basics"] },
-    { name: "ML Efficient 2.0", description: "The second edition explored neural networks, computer vision, and practical AI project development.", registrations: "200+", image: "/assets/ml-efficient-2.0.jpe", tags: ["Deep Learning", "Computer Vision", "AI Projects"] },
-    { name: "ML Efficient 3.0", description: "A two-day AI and machine learning event featuring hands-on sessions across machine learning, computer vision, NLP, and generative AI.", registrations: "100+", image: "/assets/ml-efficient-3.0.png", tags: ["Machine Learning", "Computer Vision", "Generative AI", "NLP"] },
+    { name: "ML Efficient 1.0", description: "Inaugural edition covering ML fundamentals, data preprocessing, and first ML models.", registrations: "100+", image: "/assets/ml-efficient-1.0.jpe", tags: ["ML Fundamentals", "Data Science", "Python Basics"] },
+    { name: "ML Efficient 2.0", description: "Explored neural networks, computer vision, and practical AI project building.", registrations: "200+", image: "/assets/ml-efficient-2.0.jpe", tags: ["Deep Learning", "Computer Vision", "AI Projects"] },
+    { name: "ML Efficient 3.0", description: "Two-day event with hands-on sessions in ML, computer vision, NLP, and GenAI.", registrations: "100+", image: "/assets/ml-efficient-3.0.png", tags: ["Machine Learning", "Computer Vision", "Generative AI", "NLP"] },
   ],
 };
 
