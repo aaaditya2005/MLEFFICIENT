@@ -94,7 +94,7 @@ export const defaultConfig: SiteConfig = {
   location: "MAB (Main Academic Building), NIT Durgapur",
   problemStatements: [],
   participantCount: "250+",
-  aboutTitle: "What is ML Efficient 4.0?",
+  aboutTitle: "What is ML Efficient 4.0",
   aboutDescription: "A 2-day AI/ML workshop and hackathon by R&D Cell, CCA - NIT Durgapur, with an online Day 0 setup. Learn Python, ML, DL, RAG, and Agentic AI, then build in the hackathon.",
   topics: ["Python", "Machine Learning", "Prompt Engineering", "RNN", "CNN", "Neural Networks", "Deep Learning", "RAG", "Agentic AI", "NLP", "Computer Vision",],
   aboutFeatures: [

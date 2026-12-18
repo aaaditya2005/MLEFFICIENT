@@ -116,7 +116,6 @@ export default function HeroSection({
           <div className="countdown-wrap glass-panel">
             <div className="countdown-head">
               <span className="countdown-label">DOOMSDAY PROTOCOL // T-MINUS</span>
-              <span className="live-badge"><i /> LIVE</span>
             </div>
             <Countdown target={eventStart} />
           </div>

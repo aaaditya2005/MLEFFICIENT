@@ -792,7 +792,12 @@ button { cursor: pointer; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
+.past-card-electric {
+  display: flex;
+  height: 100%;
+}
 .past-card {
+  width: 100%;
   border-radius: 18px;
   overflow: hidden;
   background: var(--bg-surface);
@@ -873,10 +878,210 @@ button { cursor: pointer; }
 }
 .timeline-filter button:hover { color: #fff; border-color: rgba(255, 255, 255, 0.22); }
 .timeline-filter button.active {
-  background: linear-gradient(95deg, rgba(0, 229, 255, 0.22), rgba(124, 92, 255, 0.22));
+  background: linear-gradient(95deg, rgba(0, 230, 118, 0.2), rgba(0, 229, 255, 0.2));
   border-color: var(--cyan);
   color: #fff;
 }
+
+/* Stacked Neural / Convolution Layer Timeline */
+.nn-stack {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.nn-layer-block {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  opacity: 0;
+  transform: translateY(30px) scale(0.985);
+  transition: opacity .65s cubic-bezier(0.22, 1, 0.36, 1), transform .65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nn-layer-block.in-view {
+  opacity: 1;
+  transform: none;
+}
+.nn-layer-block:not(.in-view) .nn-node {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.nn-layer-block.in-view .nn-node {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity .55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--node-idx, 0) * 150ms + 140ms),
+    transform .55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--node-idx, 0) * 150ms + 140ms),
+    border-color .22s ease,
+    background .22s ease;
+}
+.nn-layer-block:not(.in-view) .nn-synapse-bridge {
+  opacity: 0;
+}
+.nn-layer-block.in-view .nn-synapse-bridge {
+  opacity: 1;
+  transition: opacity .6s ease .35s;
+}
+.nn-layer {
+  position: relative;
+  border-radius: 22px;
+  padding: 24px 26px 26px;
+  background: linear-gradient(160deg, rgba(12, 22, 38, 0.72), rgba(5, 10, 20, 0.84));
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  box-shadow:
+    0 20px 54px rgba(0, 0, 0, 0.48),
+    0 0 36px rgba(0, 230, 118, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: border-color .25s ease, transform .25s ease;
+}
+.nn-layer:hover {
+  border-color: rgba(0, 230, 118, 0.42);
+}
+.nn-layer-edge {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00e676, var(--cyan), #7c5cff, transparent);
+  opacity: 0.75;
+}
+.nn-layer-tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(0, 230, 118, 0.12);
+  border: 1px solid rgba(0, 230, 118, 0.3);
+  color: #7dffba;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+.nn-layer-tag.is-output {
+  background: rgba(0, 229, 255, 0.14);
+  border-color: rgba(0, 229, 255, 0.35);
+  color: var(--cyan);
+}
+.nn-layer-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.nn-tensor-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #b7c8e0;
+}
+.nn-nodes-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.nn-node {
+  position: relative;
+  padding: 18px 18px 20px;
+  border-radius: 16px;
+  background: rgba(5, 10, 20, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+.nn-node:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 229, 255, 0.38);
+  background: rgba(9, 17, 32, 0.85);
+}
+.nn-node-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.nn-node h4 {
+  margin: 0 0 6px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 17px;
+  color: #f4f8ff;
+  line-height: 1.3;
+}
+.nn-node p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Neural Synapse Bridge */
+.nn-synapse-bridge {
+  position: relative;
+  width: 100%;
+  height: 78px;
+  overflow: visible;
+  pointer-events: none;
+}
+.nn-synapse-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.nn-wire-base {
+  fill: none;
+  stroke: rgba(0, 229, 255, 0.16);
+  stroke-width: 1.4;
+}
+.nn-wire-pulse {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 28 140;
+  stroke-dashoffset: 168;
+  animation: nnSignalFlow 2.6s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(0, 230, 118, 0.65));
+}
+@keyframes nnSignalFlow {
+  to { stroke-dashoffset: 0; }
+}
+.nn-joint-dot {
+  fill: #00e676;
+  filter: drop-shadow(0 0 6px rgba(0, 230, 118, 0.85));
+}
+.nn-joint-dot.is-cyan {
+  fill: var(--cyan);
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.85));
+}
+
+/* Final Output Layer */
+.nn-output-node {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 16px;
+  color: #cfe0f5;
+  font-size: 14px;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .6s cubic-bezier(0.22, 1, 0.36, 1) .15s, transform .6s cubic-bezier(0.22, 1, 0.36, 1) .15s;
+}
+.nn-output-node.in-view {
+  opacity: 1;
+  transform: none;
+}
+.nn-output-node svg { color: var(--amber); }
+.nn-output-node b { color: #fff; }
 
 .timeline-days-grid {
   display: grid;

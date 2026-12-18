@@ -14,10 +14,26 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
 
 window.addEventListener("load", () => {
   window.setTimeout(() => {
+    window.addEventListener("load", () => {
+  window.setTimeout(() => {
     document.getElementById("app-loader")?.classList.add("loaded");
   }, 700);
 });
 
 window.setTimeout(() => {
   document.getElementById("app-loader")?.classList.add("loaded");
+}, 2400);
+  }, 700);
+});
+
+window.setTimeout(() => {
+  window.addEventListener("load", () => {
+  window.setTimeout(() => {
+    document.getElementById("app-loader")?.classList.add("loaded");
+  }, 700);
+});
+
+window.setTimeout(() => {
+  document.getElementById("app-loader")?.classList.add("loaded");
+}, 2400);
 }, 2400);

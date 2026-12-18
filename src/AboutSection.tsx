@@ -29,9 +29,6 @@ export default function AboutSection({ config }: AboutSectionProps) {
             <span>About the Event</span>
             <h2 className="doom-heading">{config.aboutTitle}</h2>
             <p>{config.aboutDescription}</p>
-            <div className="organizer">
-              <i /> Organized by <b>R&amp;D Cell, CCA - NIT Durgapur</b>
-            </div>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 import { BrainCircuit, Users } from "lucide-react";
 import DriftWall from "./DriftWall";
+import ElectricBorder from "./ElectricBorder";
 import type { SiteConfig } from "./siteConfig";
 
 type PastEventsSectionProps = {
@@ -27,18 +28,31 @@ export default function PastEventsSection({ config }: PastEventsSectionProps) {
       </div>
       <div className="past-grid">
         {config.pastEvents.map((event) => (
-          <article className="past-card" key={event.name}>
-            <div className="poster">
-              <img src={event.image} alt={`${event.name} event poster`} />
-              <div className="poster-shade" />
-            </div>
-            <div className="past-card-body">
-              <h3><BrainCircuit size={19} /> {event.name}</h3>
-              <p>{event.description}</p>
-              <div className="tags">{event.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              <div className="participant-count"><Users size={18} /> {event.registrations} Registrations</div>
-            </div>
-          </article>
+          <ElectricBorder
+            key={event.name}
+            color="#00e676"
+            glowColor="#00e5ff"
+            borderRadius={18}
+            thickness={1.4}
+            speed={0.9}
+            chaos={0.45}
+            glow={0.55}
+            intensity={0.75}
+            className="past-card-electric"
+          >
+            <article className="past-card">
+              <div className="poster">
+                <img src={event.image} alt={`${event.name} event poster`} />
+                <div className="poster-shade" />
+              </div>
+              <div className="past-card-body">
+                <h3><BrainCircuit size={19} /> {event.name}</h3>
+                <p>{event.description}</p>
+                <div className="tags">{event.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                <div className="participant-count"><Users size={18} /> {event.registrations} Registrations</div>
+              </div>
+            </article>
+          </ElectricBorder>
         ))}
       </div>
 
