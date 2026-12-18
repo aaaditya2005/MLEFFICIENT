@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import AboutSection from "./AboutSection";
 import EventScheduleSection from "./EventScheduleSection";
 import HeroSection from "./HeroSection";
@@ -18,9 +18,34 @@ import {
 } from "./siteConfig";
 
 export default function HomePage() {
+  const siteRef = useRef<HTMLDivElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [config, setConfig] = useState(loadConfig);
   const [now, setNow] = useState(Date.now());
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = siteRef.current;
+      if (!el) return;
+      const scrollY = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      el.style.setProperty("--scroll-y", `${scrollY}px`);
+      el.style.setProperty("--scroll-progress", `${Math.min(1, scrollY / maxScroll)}`);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(
+      ".glass-panel, .past-card, .problem-item, .registration-card"
+    );
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+    target.style.setProperty("--my", `${event.clientY - rect.top}px`);
+  };
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 30000);
@@ -35,11 +60,36 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("visible"));
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const revealElements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    const revealInView = () => {
+      const triggerBottom = window.innerHeight + 120;
+      revealElements.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        if (rect.top <= triggerBottom) {
+          element.classList.add("visible");
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: "120px 0px 120px 0px" },
+    );
+
+    revealElements.forEach((element) => observer.observe(element));
+    revealInView();
+    window.addEventListener("scroll", revealInView, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", revealInView);
+    };
   }, []);
 
   const registrationStart = new Date(config.registrationStart);
@@ -87,7 +137,8 @@ export default function HomePage() {
   };
 
   return (
-    <div className="site">
+    <div className="site" ref={siteRef} onPointerMove={handlePointerMove}>
+      <div className="scroll-progress-bar" aria-hidden="true" />
       <NeuralBackground />
       <SiteHeader
         edition={config.edition}

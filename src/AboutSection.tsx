@@ -16,27 +16,51 @@ export default function AboutSection({ config }: AboutSectionProps) {
   return (
     <>
       <section className="section reveal" id="about">
-        <div className="section-heading">
-          <span>About the Event</span>
-          <h2>{config.aboutTitle}</h2>
-          <p>{config.aboutDescription}</p>
+        <div className="about-overview glass-panel">
+          <div className="about-visual-wrap">
+            <img
+              src="/assets/86c75ea96635cdf169328e412a0cf9b7.jpg"
+              alt="Artificial intelligence neural thinking illustration"
+              className="about-visual-img"
+            />
+          </div>
+          <div className="section-heading about-heading">
+            <span>About the Event</span>
+            <h2 className="doom-heading">{config.aboutTitle}</h2>
+            <p>{config.aboutDescription}</p>
+            <div className="organizer">
+              <i /> Organized by <b>R&amp;D Cell, CCA - NIT Durgapur</b>
+            </div>
+          </div>
         </div>
+
         <div className="feature-grid">
           {config.aboutFeatures.map((feature) => {
             const Icon = featureIcons[feature.icon];
             return (
-              <article className="feature-card" key={feature.title}>
-                <Icon />
-                <div><h3>{feature.title}</h3><p>{feature.description}</p></div>
+              <article className="feature-card glass-panel" key={feature.title}>
+                <div className="feature-icon-box">
+                  <Icon />
+                </div>
+                <div>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.description}</p>
+                </div>
               </article>
             );
           })}
         </div>
       </section>
+
       <section className="topics-section section reveal">
-        <h3>Topics Covered:</h3>
-        <div className="topics">{config.topics.map((topic) => <span key={topic}>{topic}</span>)}</div>
-        <div className="organizer"><i /> Organized by <b>R&amp;D Cell, CCA - NIT Durgapur</b></div>
+        <div className="topics-shell glass-panel">
+          <h3>Topics Covered</h3>
+          <div className="topics">
+            {config.topics.map((topic) => (
+              <span key={topic}>{topic}</span>
+            ))}
+          </div>
+        </div>
       </section>
     </>
   );
