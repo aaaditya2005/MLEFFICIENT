@@ -24,17 +24,38 @@ export default function HomePage() {
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+    let maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+
+    const updateScrollVars = () => {
+      rafId = 0;
       const el = siteRef.current;
       if (!el) return;
       const scrollY = window.scrollY;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const heroFade = Math.min(1, scrollY / Math.max(1, window.innerHeight * 0.85));
+      const raysOpacity = 0.85 - heroFade * 0.63;
       el.style.setProperty("--scroll-y", `${scrollY}px`);
       el.style.setProperty("--scroll-progress", `${Math.min(1, scrollY / maxScroll)}`);
+      el.style.setProperty("--rays-opacity", raysOpacity.toFixed(3));
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollVars);
+    };
+
+    const onResize = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      updateScrollVars();
+    };
+
+    updateScrollVars();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -143,7 +164,8 @@ export default function HomePage() {
         <ParticleRays
           color="#00e676"
           particleColor="#69f0ae"
-          intensity={0.55}
+          intensity={0.78}
+          particleCount={7500}
           spread={1.2}
           length={1.15}
           originX={0.5}

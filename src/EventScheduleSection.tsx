@@ -83,15 +83,6 @@ export default function EventScheduleSection({ schedule, resultsAnnouncement }: 
     if (!stack) return;
 
     const targets = Array.from(stack.querySelectorAll<HTMLElement>(".nn-scroll-item"));
-    const revealVisible = () => {
-      const triggerBottom = window.innerHeight - 30;
-      targets.forEach((el) => {
-        if (el.getBoundingClientRect().top <= triggerBottom) {
-          el.classList.add("in-view");
-        }
-      });
-    };
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -101,16 +92,19 @@ export default function EventScheduleSection({ schedule, resultsAnnouncement }: 
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+      { threshold: 0.05, rootMargin: "40px 0px -20px 0px" },
     );
 
-    targets.forEach((el) => observer.observe(el));
-    revealVisible();
-    window.addEventListener("scroll", revealVisible, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", revealVisible);
-    };
+    const triggerBottom = window.innerHeight - 20;
+    targets.forEach((el) => {
+      if (el.getBoundingClientRect().top <= triggerBottom) {
+        el.classList.add("in-view");
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
   }, [selectedDay, visibleDays.length]);
 
   return (

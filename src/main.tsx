@@ -17,12 +17,12 @@ window.addEventListener("load", () => {
     window.addEventListener("load", () => {
   window.setTimeout(() => {
     document.getElementById("app-loader")?.classList.add("loaded");
-  }, 700);
+  }, 180);
 });
 
 window.setTimeout(() => {
   document.getElementById("app-loader")?.classList.add("loaded");
-}, 2400);
+}, 800);
   }, 700);
 });
 
@@ -30,10 +30,10 @@ window.setTimeout(() => {
   window.addEventListener("load", () => {
   window.setTimeout(() => {
     document.getElementById("app-loader")?.classList.add("loaded");
-  }, 700);
+  }, 180);
 });
 
 window.setTimeout(() => {
   document.getElementById("app-loader")?.classList.add("loaded");
-}, 2400);
+}, 800);
 }, 2400);

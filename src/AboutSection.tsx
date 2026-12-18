@@ -1,5 +1,8 @@
+import { useEffect, useState } from "react";
 import { BrainCircuit, Bot, Cpu, Zap } from "lucide-react";
 import ScrollVelocity from "./ScrollVelocity";
+import TechText from "./TechText";
+import TextLoop from "./TextLoop";
 import type { SiteConfig } from "./siteConfig";
 
 const featureIcons = {
@@ -14,9 +17,39 @@ type AboutSectionProps = {
 };
 
 export default function AboutSection({ config }: AboutSectionProps) {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth <= 980 : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 980px)");
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   return (
     <>
       <section className="section reveal" id="about">
+        <div className="about-marquee-loop">
+          <TextLoop
+            text="ML EFFICIENT 4.0  ✦  PYTHON  ✦  MACHINE LEARNING  ✦  DEEP LEARNING  ✦  RAG  ✦  AGENTIC AI  ✦  HACKATHON"
+            shape="wave"
+            curviness={24}
+            speed={75}
+            fontSize={40}
+            fontWeight={800}
+            letterSpacing={2.5}
+            color="#03100c"
+            ribbon
+            ribbonColor="#00e676"
+            ribbonWidth={74}
+            edgeFade={0.45}
+            pauseOnHover
+            draggable
+          />
+        </div>
         <div className="about-overview glass-panel">
           <div className="about-visual-wrap">
             <img
@@ -27,7 +60,26 @@ export default function AboutSection({ config }: AboutSectionProps) {
           </div>
           <div className="section-heading about-heading">
             <span>About the Event</span>
-            <h2 className="doom-heading">{config.aboutTitle}</h2>
+            <h2 className="sr-only-heading">{config.aboutTitle}</h2>
+            <div className="about-tech-heading" aria-hidden="true">
+              <TechText
+                text={config.aboutTitle}
+                fontFamily='"Space Grotesk", "Plus Jakarta Sans", sans-serif'
+                fontWeight={700}
+                fontSize={isMobile ? 28 : 42}
+                letterSpacing={-0.025}
+                color="#f4f8ff"
+                accentColor="#00e676"
+                align={isMobile ? "center" : "left"}
+                reach={160}
+                reveal="letter"
+                selection
+                labels
+                draggable
+                sweep
+                intro="sweep"
+              />
+            </div>
             <p>{config.aboutDescription}</p>
           </div>
         </div>

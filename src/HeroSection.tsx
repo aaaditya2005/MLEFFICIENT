@@ -1,6 +1,7 @@
-import { useState, type CSSProperties, type MouseEvent } from "react";
-import { ArrowDown, Calendar, Clock3, Sparkles, Users } from "lucide-react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
+import { ArrowDown, Calendar, Clock3, Sparkles } from "lucide-react";
 import Countdown from "./Countdown";
+import Lanyard from "./Lanyard";
 
 type HeroSectionProps = {
   edition: string;
@@ -39,6 +40,17 @@ export default function HeroSection({
   onViewTimeline,
 }: HeroSectionProps) {
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth > 980 : true,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 981px)");
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -81,6 +93,23 @@ export default function HeroSection({
         ))}
       </div>
 
+      {/* Full-Hero Interactive Lanyard Layer */}
+      <div className="hero-lanyard-layer">
+        <Lanyard
+          frontImage="/assets/c42d45c7d311c3c637e3df81808fb5cb.jpg"
+          backImage="/assets/86c75ea96635cdf169328e412a0cf9b7.jpg"
+          cardColor="#050b14"
+          strapColor="#07181c"
+          finish="holographic"
+          orientation="portrait"
+          anchor={isDesktop ? "right" : "center"}
+          size={isDesktop ? 0.64 : 0.72}
+          strapLength={isDesktop ? 0.28 : 0.22}
+          breeze={0.55}
+          interactive
+        />
+      </div>
+
       <div className="hero-grid">
         <div className="hero-content reveal visible">
           <div className="eyebrow">
@@ -106,17 +135,12 @@ export default function HeroSection({
           </h1>
 
           <p className="tagline-minimal">
-            AI/ML Workshop &amp; Hackathon
-            <span className="tagline-dot">•</span>
             <span className="tagline-date"><Calendar size={14} /> {eventDateLabel}</span>
-            <span className="tagline-dot">•</span>
-            <span>Day 0 Online · Days 1–2 Offline</span>
+            <span className="tagline-dot">·</span>
+            <span>Day 0 Online, Days 1–2 Offline</span>
           </p>
 
-          <div className="countdown-wrap glass-panel">
-            <div className="countdown-head">
-              <span className="countdown-label">DOOMSDAY PROTOCOL // T-MINUS</span>
-            </div>
+          <div className="countdown-minimal glass-panel">
             <Countdown target={eventStart} />
           </div>
 
@@ -131,25 +155,6 @@ export default function HeroSection({
               <ArrowDown size={18} />
               <span>View Timeline</span>
             </button>
-          </div>
-        </div>
-
-        <div className="hero-visual reveal visible">
-          <div className="hero-art-frame glass-panel">
-            <div className="hud-corner hud-tl" aria-hidden="true" />
-            <div className="hud-corner hud-tr" aria-hidden="true" />
-            <div className="hud-corner hud-bl" aria-hidden="true" />
-            <div className="hud-corner hud-br" aria-hidden="true" />
-            <img
-              src="/assets/c42d45c7d311c3c637e3df81808fb5cb.jpg"
-              alt="AI neural circuit silhouette"
-              className="hero-art-img"
-            />
-            <div className="hero-art-overlay" />
-            <div className="hero-hud-badge">
-              <Users size={15} />
-              <span>250+ Innovators • 2-Day AI/ML Sprint</span>
-            </div>
           </div>
         </div>
       </div>
