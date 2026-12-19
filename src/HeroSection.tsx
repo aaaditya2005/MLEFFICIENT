@@ -77,10 +77,11 @@ export default function HeroSection({
       {/* Parallax Doomsday Backdrop */}
       <div className="hero-parallax-bg" aria-hidden="true">
         <img
-          src="/assets/bgimg.jpg"
+          src="/assets/bgimg.webp"
           alt=""
           className="hero-parallax-img"
         />
+        <div className="hero-smoke" />
         <div className="hero-parallax-vignette" />
         <div className="hero-scanlines" />
         {floatingSilhouettes.map((item) => (
@@ -96,8 +97,9 @@ export default function HeroSection({
       {/* Full-Hero Interactive Lanyard Layer */}
       <div className="hero-lanyard-layer">
         <Lanyard
-          frontImage="/assets/c42d45c7d311c3c637e3df81808fb5cb.jpg"
-          backImage="/assets/86c75ea96635cdf169328e412a0cf9b7.jpg"
+          frontImage="/assets/c42d45c7d311c3c637e3df81808fb5cb.webp"
+          backImage="/assets/rnd-cell-card-front.png"
+          imageFit="contain"
           cardColor="#050b14"
           strapColor="#07181c"
           finish="holographic"
@@ -107,6 +109,7 @@ export default function HeroSection({
           strapLength={isDesktop ? 0.28 : 0.22}
           breeze={0.55}
           interactive
+          flipHint
         />
       </div>
 
@@ -119,13 +122,14 @@ export default function HeroSection({
 
           <h1 className="doom-title doom-wordmark-heading" aria-label={`ML Efficient ${edition}`}>
             <img
-              src="/assets/mleficient-wordmark.png"
+              src="/assets/mleficient-wordmark.webp"
               alt="MLEFICIENT"
               className="doom-wordmark-img"
+              fetchPriority="high"
             />
             {edition === "4.0" ? (
               <img
-                src="/assets/mleficient-4-0.png"
+                src="/assets/mleficient-4-0.webp"
                 alt="4.0"
                 className="doom-edition-img"
               />

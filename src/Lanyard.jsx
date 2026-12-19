@@ -447,12 +447,41 @@ const drawFitted = (ctx, image, width, height, fit) => {
   ctx.drawImage(image, (width - w) / 2, (height - h) / 2, w, h);
 };
 
-const paintFace = (canvas, image, color, fit) => {
+const paintFace = (canvas, image, color, fit, flipHint) => {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   ctx.fillStyle = toCss(color);
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   if (image) drawFitted(ctx, image, canvas.width, canvas.height, fit);
+  if (flipHint) {
+    const x = canvas.width - 66;
+    const y = 66;
+    ctx.save();
+    ctx.fillStyle = 'rgba(3, 10, 20, 0.82)';
+    ctx.beginPath();
+    ctx.arc(x, y, 42, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.85)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.strokeStyle = '#e8fbff';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - 18, y - 7);
+    ctx.lineTo(x + 18, y - 7);
+    ctx.lineTo(x + 9, y - 15);
+    ctx.moveTo(x + 18, y - 7);
+    ctx.lineTo(x + 9, y + 1);
+    ctx.moveTo(x + 18, y + 8);
+    ctx.lineTo(x - 18, y + 8);
+    ctx.lineTo(x - 9, y);
+    ctx.moveTo(x - 18, y + 8);
+    ctx.lineTo(x - 9, y + 16);
+    ctx.stroke();
+    ctx.restore();
+  }
 };
 
 const paintStrap = (canvas, image, color) => {
@@ -755,6 +784,7 @@ const Lanyard = ({
   elasticity = 0.5,
   breeze = 0.5,
   interactive = true,
+  flipHint = false,
   intro = true,
   className = '',
   style
@@ -783,6 +813,7 @@ const Lanyard = ({
     elasticity,
     breeze,
     interactive,
+    flipHint,
     intro
   };
 
@@ -935,8 +966,8 @@ const Lanyard = ({
         frontTexture.dispose();
         backTexture.dispose();
       }
-      paintFace(frontCanvas, images.front, color, s.imageFit);
-      paintFace(backCanvas, images.back || images.front, color, s.imageFit);
+      paintFace(frontCanvas, images.front, color, s.imageFit, s.flipHint);
+      paintFace(backCanvas, images.back || images.front, color, s.imageFit, s.flipHint);
       frontTexture.needsUpdate = true;
       backTexture.needsUpdate = true;
       start();

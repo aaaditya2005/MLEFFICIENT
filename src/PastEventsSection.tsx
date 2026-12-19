@@ -31,18 +31,23 @@ export default function PastEventsSection({ config }: PastEventsSectionProps) {
           <ElectricBorder
             key={event.name}
             color="#00e676"
-            glowColor="#00e5ff"
+            glowColor="#00e676"
             borderRadius={18}
             thickness={1.4}
-            speed={0.9}
-            chaos={0.45}
-            glow={0.55}
-            intensity={0.75}
+            speed={1.05}
+            chaos={0.58}
+            glow={0.82}
+            intensity={0.9}
             className="past-card-electric"
           >
             <article className="past-card">
               <div className="poster">
-                <img src={event.image} alt={`${event.name} event poster`} />
+                <img
+                  src={event.image}
+                  alt={`${event.name} event poster`}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="poster-shade" />
               </div>
               <div className="past-card-body">

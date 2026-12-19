@@ -20,6 +20,7 @@ export type LanyardProps = {
   elasticity?: number;
   breeze?: number;
   interactive?: boolean;
+  flipHint?: boolean;
   intro?: boolean;
   className?: string;
   style?: CSSProperties;

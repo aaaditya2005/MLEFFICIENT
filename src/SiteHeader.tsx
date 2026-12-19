@@ -1,4 +1,5 @@
 import { Menu, X } from "lucide-react";
+import BackgroundMusic from "./BackgroundMusic";
 
 type SiteHeaderProps = {
   edition: string;
@@ -10,10 +11,13 @@ type SiteHeaderProps = {
 export default function SiteHeader({ edition, menuOpen, onToggleMenu, onNavigate }: SiteHeaderProps) {
   return (
     <nav className="navbar">
-      <button className="brand" onClick={() => onNavigate("home")} aria-label="Go to home">
-        <img className="brand-lockup" src="/assets/navbar-logo-new.png" alt="CCA and R&D Cell NIT Durgapur" />
-        <span className="brand-name">ML <span className="brand-efficient">Efficient</span> <span className="brand-version">{edition}</span></span>
-      </button>
+      <div className="navbar-brand-group">
+        <button className="brand" onClick={() => onNavigate("home")} aria-label="Go to home">
+          <img className="brand-lockup" src="/assets/navbar-logo-new.png" alt="CCA and R&D Cell NIT Durgapur" />
+          <span className="brand-name">ML <span className="brand-efficient">Efficient</span> <span className="brand-version">{edition}</span></span>
+        </button>
+        <BackgroundMusic />
+      </div>
       <button className="menu-button" onClick={onToggleMenu} aria-label="Toggle menu">
         {menuOpen ? <X /> : <Menu />}
       </button>

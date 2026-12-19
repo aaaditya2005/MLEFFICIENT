@@ -76,7 +76,7 @@ button { cursor: pointer; }
 .neural-background { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .56; }
 .particle-rays-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--rays-opacity, .85); }
 .navbar, main, footer { position: relative; z-index: 2; }
-
+.navbar-brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .glass-panel {
   position: relative;
   background: var(--bg-surface);
@@ -318,6 +318,28 @@ button { cursor: pointer; }
   ) scale(1.08);
   transition: transform 0.16s ease-out;
   will-change: transform;
+}
+.hero-smoke {
+  position: absolute;
+  inset: -24% -32%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 40% 24% at 23% 60%, rgba(0, 230, 118, 0.24), transparent 100%),
+    radial-gradient(ellipse 38% 27% at 52% 45%, rgba(0, 180, 90, 0.2), transparent 100%),
+    radial-gradient(ellipse 34% 23% at 79% 59%, rgba(30, 230, 105, 0.18), transparent 100%);
+  filter: blur(34px);
+  mix-blend-mode: screen;
+  transform: translate3d(-12%, 10%, 0) scale(.88);
+  animation: hero-green-smoke 7s cubic-bezier(.2, .65, .25, 1) .35s 1 both;
+  will-change: opacity, transform;
+}
+@keyframes hero-green-smoke {
+  0% { opacity: 0; transform: translate3d(-12%, 10%, 0) scale(.88); }
+  18% { opacity: .58; }
+  52% { opacity: .38; transform: translate3d(0, 0, 0) scale(1.04); }
+  82% { opacity: .16; transform: translate3d(8%, -7%, 0) scale(1.17); }
+  100% { opacity: 0; transform: translate3d(14%, -14%, 0) scale(1.25); }
 }
 .hero-parallax-vignette {
   position: absolute;
@@ -583,6 +605,23 @@ button { cursor: pointer; }
   z-index: 3;
   pointer-events: auto;
 }
+.navbar-audio-toggle {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(0, 229, 255, .42);
+  border-radius: 50%;
+  background: rgba(4, 10, 20, .82);
+  color: var(--cyan);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.navbar-audio-toggle:hover { background: rgba(0, 229, 255, .14); }
+.navbar-audio-toggle:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .hud-corner {
   position: absolute;
   width: 18px;
