@@ -10,16 +10,38 @@
     <style>
       html, body { min-height: 100%; margin: 0; background: #050b18; }
       body { overflow-x: hidden; }
-      .app-loader { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; background: #02040a; }
-      .loader-logo-wrap { position: relative; width: 164px; height: 164px; display: grid; place-items: center; }
-      .loader-logo-wrap img { width: 116px; height: 116px; object-fit: contain; }
+      .app-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: var(--bg-void, #04070f);
+      }
+      .loader-mark { position: relative; }
+      .loader-mark canvas { display: block; width: min(180px, 44vmin); height: auto; }
+      .loader-caption {
+        position: absolute;
+        top: calc(100% + 6px);
+        inset-inline: 0;
+        /* Align with the flask bulb and wordmark inside the asymmetric logo. */
+        translate: 6% 0;
+        text-align: center;
+        color: #f3fcf7;
+        font: 500 13px/1.4 "Plus Jakarta Sans", sans-serif;
+        letter-spacing: .22em;
+        padding-left: .22em;
+        opacity: 0;
+      }
+      body:has(.app-loader) { overflow: hidden; }
     </style>
   </head>
   <body>
     <div id="app-loader" class="app-loader" role="status" aria-label="Loading ML Efficient">
-      <div class="loader-logo-wrap">
-        <span class="loader-ring" aria-hidden="true"></span>
-        <img src="/assets/rnd-cell-loader.png" alt="R&D Cell" />
+      <img hidden src="/assets/rnd-cell-reference.png" fetchpriority="high" alt="" />
+      <div class="loader-mark" aria-hidden="true">
+        <canvas width="360" height="568"></canvas>
+        <span class="loader-caption">Presents</span>
       </div>
     </div>
     <div id="root"></div>

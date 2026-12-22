@@ -80,39 +80,6 @@ export default function HomePage() {
       .catch(() => undefined);
   }, []);
 
-  useEffect(() => {
-    const revealElements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
-    const revealInView = () => {
-      const triggerBottom = window.innerHeight + 120;
-      revealElements.forEach((element) => {
-        const rect = element.getBoundingClientRect();
-        if (rect.top <= triggerBottom) {
-          element.classList.add("visible");
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.01, rootMargin: "120px 0px 120px 0px" },
-    );
-
-    revealElements.forEach((element) => observer.observe(element));
-    revealInView();
-    window.addEventListener("scroll", revealInView, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", revealInView);
-    };
-  }, []);
-
   const registrationStart = new Date(config.registrationStart);
   const registrationEnd = new Date(config.registrationEnd);
   const resultsAnnouncement = new Date(config.resultsAnnouncement);
@@ -146,6 +113,39 @@ export default function HomePage() {
     registrationStart,
     registrationEnd,
   );
+
+  useEffect(() => {
+    const site = siteRef.current;
+    if (!site || !("IntersectionObserver" in window)) return;
+
+    // Observe individual blocks so long sections reveal progressively on mobile.
+    const targets = site.querySelectorAll<HTMLElement>(`
+      .reveal > .section-heading, .about-marquee-loop, .about-overview,
+      .feature-card, .topics-shell, .past-card-electric, .past-gallery-wrap,
+      .timeline-filter, .problem-item, .problem-statements > .upcoming,
+      .registration-card, .footer-grid > div, footer > .social, footer > .copyright
+    `);
+    const observer = new IntersectionObserver((entries) => {
+      const siblings = new Map<Element, number>();
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const item = entry.target as HTMLElement;
+        const group = item.parentElement!;
+        const index = siblings.get(group) ?? 0;
+        siblings.set(group, index + 1);
+        item.style.setProperty("--enter-delay", `${Math.min(index, 3) * 75}ms`);
+        item.dataset.reveal = "entered";
+        observer.unobserve(item);
+      }
+    });
+
+    targets.forEach((item) => {
+      if (item.dataset.reveal === "entered") return;
+      item.dataset.reveal = "pending";
+      observer.observe(item);
+    });
+    return () => observer.disconnect();
+  }, [config, registrationStatus]);
 
   const register = () => {
     if (registrationStatus === "open") window.open(config.googleFormUrl, "_blank", "noopener,noreferrer");
