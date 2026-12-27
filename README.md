@@ -81,4 +81,4 @@ npm run preview
 
 ## Registration responses
 
-[Connect Google Sheets and private Drive receipts](google/SETUP.md).
+The registration API uses the deployed Google Apps Script to save responses in Sheets and receipts in Drive. Set `REGISTRATION_SCRIPT_URL` and `REGISTRATION_SCRIPT_KEY` on the server and restart it after changing them.
