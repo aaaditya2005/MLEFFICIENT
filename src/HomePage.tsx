@@ -1,3 +1,4 @@
+import { registrationWindow } from "../registrationSettings";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import AboutSection from "./AboutSection";
 import EventScheduleSection from "./EventScheduleSection";
@@ -11,7 +12,6 @@ import SiteHeader from "./SiteHeader";
 import {
   dateAtOffset,
   defaultSchedule,
-  formatLongDate,
   loadConfig,
   mergeConfig,
   type RegistrationStatus,
@@ -60,7 +60,7 @@ export default function HomePage() {
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(
-      ".glass-panel, .past-card, .problem-item, .registration-card"
+      ".glass-panel, .past-card, .registration-card"
     );
     if (!target) return;
     const rect = target.getBoundingClientRect();
@@ -80,8 +80,7 @@ export default function HomePage() {
       .catch(() => undefined);
   }, []);
 
-  const registrationStart = new Date(config.registrationStart);
-  const registrationEnd = new Date(config.registrationEnd);
+  const registrationEnd = new Date(config.registrationEnd + "+05:30");
   const resultsAnnouncement = new Date(config.resultsAnnouncement);
   const dayZeroDate = dateAtOffset(config.firstDayDate, -1);
   const firstDayDate = new Date(`${config.firstDayDate}T00:00:00`);
@@ -91,26 +90,17 @@ export default function HomePage() {
 
   const schedule = defaultSchedule.map((day) => ({
     ...day,
-    date: formatLongDate(day.offset === -1 ? dayZeroDate : day.offset === 0 ? firstDayDate : secondDayDate),
+    date: day.offset === -1 ? dayZeroDate : day.offset === 0 ? firstDayDate : secondDayDate,
   }));
   const eventDateLabel = `${dayZeroDate.toLocaleDateString("en-IN", { day: "numeric", month: "short" })} - ${secondDayDate.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}`;
 
   const hasRegistrationLink = /^https?:\/\//.test(config.googleFormUrl);
-  const registrationStatus: RegistrationStatus = !hasRegistrationLink
-    ? "soon"
-    : config.registrationMode === "open"
-      ? "open"
-      : config.registrationMode === "closed"
-        ? "closed"
-        : now < registrationStart.getTime()
-          ? "upcoming"
-          : now <= registrationEnd.getTime()
-            ? "open"
-            : "closed";
+  const registrationStatus: RegistrationStatus =
+    !hasRegistrationLink && !config.sheetsConfigured && config.registrationMode !== "closed"
+      ? "preview" : registrationWindow(config, now);
   const registrationStatusMessage = getRegistrationStatusMessage(
     registrationStatus,
     config.registrationMode,
-    registrationStart,
     registrationEnd,
   );
 
@@ -121,8 +111,8 @@ export default function HomePage() {
     // Observe individual blocks so long sections reveal progressively on mobile.
     const targets = site.querySelectorAll<HTMLElement>(`
       .reveal > .section-heading, .about-marquee-loop, .about-overview,
-      .feature-card, .topics-shell, .past-card-electric, .past-gallery-wrap,
-      .timeline-filter, .problem-item, .problem-statements > .upcoming,
+      .topics-shell, .past-card-electric, .past-gallery-wrap,
+      .timeline-filter, .challenge-carousel, .problem-statements > .upcoming,
       .registration-card, .footer-grid > div, footer > .social, footer > .copyright
     `);
     const observer = new IntersectionObserver((entries) => {
@@ -148,7 +138,7 @@ export default function HomePage() {
   }, [config, registrationStatus]);
 
   const register = () => {
-    if (registrationStatus === "open") window.open(config.googleFormUrl, "_blank", "noopener,noreferrer");
+    if (registrationStatus === "open" && !config.sheetsConfigured) window.open(config.googleFormUrl, "_blank", "noopener,noreferrer");
     else document.getElementById("register")?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -190,11 +180,12 @@ export default function HomePage() {
         />
         <AboutSection config={config} />
         <PastEventsSection config={config} />
-        <EventScheduleSection schedule={schedule} resultsAnnouncement={resultsAnnouncement} />
+        <EventScheduleSection schedule={schedule} location={config.location} edition={config.edition} resultsAnnouncement={resultsAnnouncement} />
         <ProblemStatementsSection statements={config.problemStatements} />
         <RegistrationSection
           edition={config.edition}
           status={registrationStatus}
+          sheetsConfigured={!!config.sheetsConfigured}
           statusMessage={registrationStatusMessage}
           firstDayDate={firstDayDate}
           location={config.location}
@@ -209,13 +200,9 @@ export default function HomePage() {
 function getRegistrationStatusMessage(
   status: RegistrationStatus,
   mode: "automatic" | "open" | "closed",
-  start: Date,
   end: Date,
 ) {
-  if (status === "soon") return "Registration will start soon. Stay tuned.";
-  if (status === "upcoming") {
-    return `Registration opens on ${start.toLocaleString("en-IN", { dateStyle: "long", timeStyle: "short" })}.`;
-  }
+  if (status === "preview") return "";
   if (status === "closed") {
     return mode === "closed"
       ? "Registration has been closed by the event team."

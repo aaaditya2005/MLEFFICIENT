@@ -78,3 +78,7 @@ npm run preview
 ```
 
 `npm run build` creates the production frontend in `dist/`. `npm run preview` serves that build locally. There is no automated test script configured yet; run the production build after frontend or API changes.
+
+## Registration responses
+
+[Connect Google Sheets and private Drive receipts](google/SETUP.md).

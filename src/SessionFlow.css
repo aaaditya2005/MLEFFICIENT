@@ -1,0 +1,143 @@
+.nn-nodes-row .nn-node {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  container-type: inline-size;
+}
+.nn-layer .schedule-day-title h3 { margin: 0; font: 700 22px "Chakra Petch", sans-serif; }
+.nn-layer .nn-node-top { gap: 10px; margin-bottom: 12px; }
+.nn-layer .session-icon { width: 40px; height: 40px; }
+.nn-layer .session-time { font-size: clamp(10px, 4.3cqw, 13px); }
+.nn-layer .session-summary h4 { margin: 0 0 12px; font-size: 18px; }
+.session-calendar, .calendar-options button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  border: 1px solid #77dfff45;
+  border-radius: 10px;
+  color: #a4ebff;
+  background: #11334866;
+  transition: color .2s, background .2s;
+}
+.session-calendar:is(:hover,:focus-visible), .calendar-options button:hover { color: #071628; background: var(--cyan); }
+body:has(.calendar-options[open]) { overflow: hidden; }
+.calendar-options {
+  width: min(410px, 92vw);
+  border: 1px solid #47e8fa70;
+  background: #091423;
+  color: var(--text-main);
+  padding: 0;
+  border-radius: 20px;
+}
+.calendar-options::backdrop { background: #020914c9; backdrop-filter: blur(6px); }
+.calendar-options > div { padding: 22px; }
+.calendar-options header { display: flex; align-items: center; color: var(--cyan); font-size: 14px; font-weight: 700; }
+.calendar-options h3 { margin: 14px 0 8px; font: 700 23px "Chakra Petch", sans-serif; }
+.calendar-options a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid #ffffff24;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: inherit;
+  text-decoration: none;
+  margin-top: 12px;
+  background: #ffffff08;
+}
+.calendar-options a:hover { border-color: var(--cyan); }
+.session-flow { flex: 1; display: flex; flex-direction: column; }
+.flow-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26% 11% 26% 11% 26%;
+  grid-template-rows: 66px 8px 66px;
+  align-items: center;
+  background: radial-gradient(#a4d8ff21 .8px, transparent 1px) center / 11px 11px;
+}
+.flow-map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.flow-map > svg > path {
+  fill: none;
+  stroke: #7cd9ec;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 4 4;
+  animation: route-flow 1s linear infinite;
+}
+@keyframes route-flow { to { stroke-dashoffset: -16; } }
+.flow-map button {
+  position: relative;
+  grid-column: 1;
+  --ink: #63efbf;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  gap: 5px;
+  padding: 0;
+  color: #edf6ff;
+  background: color-mix(in srgb, var(--ink) 9%, #091321);
+  border: 1px solid color-mix(in srgb, var(--ink) 46%, transparent);
+  border-radius: 10px;
+  font: 700 clamp(10px, 4.3cqw, 14px) "Chakra Petch", sans-serif;
+  transition: background .2s, box-shadow .2s, border-color .2s;
+}
+.flow-map button svg { color: var(--ink); }
+.flow-map button:nth-of-type(2) { grid-row: 3; --ink: #58dcff; }
+.flow-map button:nth-of-type(3) {
+  grid-area: 1 / 3 / 4;
+  height: 76px;
+  --ink: #c092ff;
+  background: linear-gradient(135deg, #492d70, #281b49);
+  box-shadow: 0 0 18px #a15aff26;
+}
+.flow-map button:nth-of-type(4) { grid-area: 1 / 5 / 4; --ink: #ffc176; }
+.flow-map button:nth-of-type(3)::before, .flow-map button:nth-of-type(3)::after,
+.flow-map button:nth-of-type(4)::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  right: 100%;
+  border: 4px solid transparent;
+  border-left: 6px solid #8ce8fa;
+  margin-right: -4px;
+}
+.flow-map button:nth-of-type(3)::before { top: calc(50% - 11px); }
+.flow-map button:nth-of-type(3)::after { top: calc(50% + 3px); }
+.flow-map button:is(:hover,:focus-visible,[aria-pressed=true]) {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 22%, #091321);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.nn-node .flow-detail {
+  border-top: 1px solid #ffffff15;
+  padding-top: 12px;
+  margin-top: 12px;
+  color: #b6c6dc;
+  min-height: 5.6em;
+}
+.flow-detail b { color: var(--cyan); }
+@container (min-width: 620px) {
+  .session-flow { flex-direction: row-reverse; align-items: center; gap: 5%; }
+  .flow-map { flex: 1; }
+  .nn-node .flow-detail { width: 32%; margin: 0; padding: 0; border: none; min-height: 0; font-size: 15px; }
+  .session-summary { position: relative; }
+  .nn-layer .session-summary h4 { position: absolute; left: 37%; top: 9px; }
+}
+@container (max-width: 249px) {
+  .nn-layer .session-icon { width: 31px; height: 34px; }
+  .nn-layer .nn-node-top { gap: 6px; }
+  .flow-map button { font-size: 9px; }
+}

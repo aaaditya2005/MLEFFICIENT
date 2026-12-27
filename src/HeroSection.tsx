@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
-import { ArrowDown, Calendar, Clock3, Sparkles } from "lucide-react";
+import { ArrowDown, Calendar, Clock3, FileText, Sparkles } from "lucide-react";
 import Countdown from "./Countdown";
 import Lanyard from "./Lanyard";
 
@@ -148,10 +148,12 @@ export default function HeroSection({
             <Countdown target={eventStart} />
           </div>
 
-          <p className="close-note">
-            <Clock3 size={15} />
-            <span>{registrationStatusMessage}</span>
-          </p>
+          {registrationStatusMessage && (
+            <p className="close-note">
+              <Clock3 size={15} />
+              <span>{registrationStatusMessage}</span>
+            </p>
+          )}
 
           <div className="hero-actions">
             <button className="primary" onClick={onRegister}>Register Now</button>
@@ -159,6 +161,11 @@ export default function HeroSection({
               <ArrowDown size={18} />
               <span>View Timeline</span>
             </button>
+            <a className="glass-btn" href="/mlef3.0-brochure.pdf" target="_blank" rel="noopener noreferrer"
+              aria-label="View Brochure (ML Efficient 3.0 PDF, opens in a new tab)">
+              <FileText size={18} aria-hidden="true" />
+              <span>View Brochure</span>
+            </a>
           </div>
         </div>
       </div>

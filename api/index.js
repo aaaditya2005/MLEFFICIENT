@@ -1,3 +1,4 @@
+import { register, sheetsConfigured } from "../registration.js";
 import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
 
@@ -13,12 +14,14 @@ function send(response, status, value, extraHeaders = {}) {
   response.end(JSON.stringify(value));
 }
 
-function readBody(request) {
+function readBody(request, limit = 2_000_000) {
+  if (request.body !== undefined) return typeof request.body === "string" ? JSON.parse(request.body) : request.body;
   return new Promise((resolve, reject) => {
     let body = "";
     request.on("data", (chunk) => {
+      if (body.length > limit) return;
       body += chunk;
-      if (body.length > 2_000_000) reject(new Error("Request body too large"));
+      if (body.length > limit) reject(new Error("Request body too large"));
     });
     request.on("end", () => {
       if (!body) return resolve({});
@@ -104,9 +107,18 @@ export default async function handler(request, response) {
   const url = new URL(request.url, "http://localhost");
   const path = url.pathname.replace(/^\/api\/?/, "").replace(/\/$/, "") || "root";
 
+  if (path === "register" && request.method === "POST") {
+    try {
+      const [status, result] = await register(await readBody(request, 4_400_000), loadStoredConfig);
+      return send(response, status, result);
+    } catch {
+      return send(response, 400, { error: "Check your details and screenshot size." });
+    }
+  }
+
   if (path === "config" && request.method === "GET") {
     try {
-      return send(response, 200, await loadStoredConfig());
+      return send(response, 200, { ...await loadStoredConfig(), sheetsConfigured: sheetsConfigured() });
     } catch {
       return send(response, 503, { error: "Event configuration storage is unavailable." });
     }

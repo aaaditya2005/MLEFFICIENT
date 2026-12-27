@@ -1,3 +1,4 @@
+import { register, sheetsConfigured } from "./registration.js";
 import "dotenv/config";
 import express from "express";
 import session from "express-session";
@@ -23,7 +24,8 @@ await mkdir(dataDirectory, { recursive: true });
 async function loadConfig() {
   try {
     return JSON.parse(await readFile(configFile, "utf8"));
-  } catch {
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
     return {};
   }
 }
@@ -34,6 +36,10 @@ async function requireAdmin(req, res, next) {
 }
 
 const loginAttempts = new Map();
+app.post("/api/register", express.json({ limit: "4.3mb" }), async (req, res) => {
+  const [status, result] = await register(req.body, loadConfig);
+  res.status(status).json(result);
+});
 app.use(express.json({ limit: "2mb" }));
 app.use(session({
   secret: sessionSecret,
@@ -44,7 +50,8 @@ app.use(session({
 }));
 
 app.get("/api/config", async (_req, res) => {
-  res.json(await loadConfig());
+  res.set("Cache-Control", "no-store");
+  res.json({ ...await loadConfig(), sheetsConfigured: sheetsConfigured() });
 });
 
 app.get("/api/auth/me", requireAdmin, (_req, res) => {

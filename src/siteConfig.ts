@@ -1,6 +1,18 @@
+import { registrationDefaults } from "../registrationSettings";
+import { challenges } from "./challenges";
+
 const SITE_CONFIG_KEY = "ml-efficient-site-config";
 
-export type ProblemStatement = { title: string; description: string; url: string; released: boolean };
+export type ProblemStatement = {
+  title: string;
+  description: string;
+  url: string;
+  released: boolean;
+  theme?: "gesture" | "career" | "plant" | "research" | "shopping" | "traffic";
+  dataset?: string;
+  datasetNote?: string;
+  ideas?: string[];
+};
 
 export type PastEvent = {
   name: string;
@@ -18,10 +30,11 @@ export type AboutFeature = {
 };
 
 export type ScheduleSession = {
-  time: string;
+  start: string;
+  end: string;
   title: string;
   description: string;
-  icon: string;
+  icon: "setup" | "brain" | "code" | "bot" | "cpu" | "award";
 };
 
 export type ScheduleDay = {
@@ -31,7 +44,7 @@ export type ScheduleDay = {
   sessions: ScheduleSession[];
 };
 
-export type RegistrationStatus = "soon" | "upcoming" | "open" | "closed";
+export type RegistrationStatus = "preview" | "open" | "closed";
 
 export type SiteConfig = {
   edition: string;
@@ -42,8 +55,10 @@ export type SiteConfig = {
   secondDayDate: string;
   resultsAnnouncement: string;
   googleFormUrl: string;
+  sheetsConfigured?: boolean;
   location: string;
   problemStatements: ProblemStatement[];
+  challengeEdition: number;
   participantCount: string;
   aboutTitle: string;
   aboutDescription: string;
@@ -58,7 +73,7 @@ export const defaultSchedule: ScheduleDay[] = [
     offset: -1,
     format: "Online",
     sessions: [
-      { time: "7:00 PM - 9:00 PM", title: "Installation & AI/ML Basics", description: "Set up required libraries and learn the core AI/ML pipeline.", icon: "setup" },
+      { start: "19:00", end: "21:00", title: "Installation & AI/ML Basics", description: "Set up required libraries and learn the core AI/ML pipeline.", icon: "setup" },
     ],
   },
   {
@@ -66,8 +81,8 @@ export const defaultSchedule: ScheduleDay[] = [
     offset: 0,
     format: "Offline",
     sessions: [
-      { time: "9:00 AM - 1:00 PM", title: "ML & Deep Learning", description: "Core concepts and hands-on foundations of ML and DL.", icon: "brain" },
-      { time: "3:00 PM - 6:00 PM", title: "ML Projects & RAG", description: "Build ML/DL projects and explore RAG. Problem statements release at session end.", icon: "code" },
+      { start: "09:00", end: "13:00", title: "ML & Deep Learning", description: "Core concepts and hands-on foundations of ML and DL.", icon: "brain" },
+      { start: "15:00", end: "18:00", title: "ML Projects & RAG", description: "Build ML/DL projects and explore RAG. Review the hackathon problem statements.", icon: "code" },
     ],
   },
   {
@@ -75,24 +90,24 @@ export const defaultSchedule: ScheduleDay[] = [
     offset: 1,
     format: "Offline",
     sessions: [
-      { time: "9:00 AM - 12:00 PM", title: "RAG & Agentic AI", description: "Guided RAG and agentic AI projects ahead of the hackathon.", icon: "bot" },
-      { time: "2:00 PM - 6:00 PM", title: "Hackathon Build", description: "Build and finalize your project for judging.", icon: "cpu" },
-      { time: "6:00 PM - 8:00 PM", title: "Project Evaluation", description: "Live judging of hackathon submissions.", icon: "award" },
+      { start: "09:00", end: "12:00", title: "RAG & Agentic AI", description: "Guided RAG and agentic AI projects ahead of the hackathon.", icon: "bot" },
+      { start: "14:00", end: "18:00", title: "Hackathon Build", description: "Build and finalize your project for judging.", icon: "cpu" },
+      { start: "18:00", end: "20:00", title: "Project Evaluation", description: "Live judging of hackathon submissions.", icon: "award" },
     ],
   },
 ];
 
 export const defaultConfig: SiteConfig = {
   edition: "4.0",
-  registrationStart: "2026-12-09T00:00",
-  registrationEnd: "2027-01-23T09:00",
+  ...registrationDefaults,
   registrationMode: "automatic",
   firstDayDate: "2027-01-23",
   secondDayDate: "2027-01-24",
   resultsAnnouncement: "2027-01-26T18:00",
   googleFormUrl: "",
   location: "MAB (Main Academic Building), NIT Durgapur",
-  problemStatements: [],
+  problemStatements: challenges,
+  challengeEdition: 4,
   participantCount: "250+",
   aboutTitle: "What is ML Efficient 4.0",
   aboutDescription: "A 2-day AI/ML workshop and hackathon by R&D Cell, CCA - NIT Durgapur, with an online Day 0 setup. Learn Python, ML, DL, RAG, and Agentic AI, then build in the hackathon.",
@@ -134,6 +149,10 @@ export function loadConfig(): SiteConfig {
 }
 
 export function mergeConfig(parsed: Partial<SiteConfig>): SiteConfig {
+  // Seed older configurations once, preserving subsequent admin removals and release settings.
+  const statements = parsed.problemStatements ?? [];
+  const additions = parsed.challengeEdition === defaultConfig.challengeEdition ? [] :
+    challenges.filter(({ title }) => !statements.some((item) => item.title === title));
   return {
     ...defaultConfig,
     ...parsed,
@@ -143,10 +162,11 @@ export function mergeConfig(parsed: Partial<SiteConfig>): SiteConfig {
     topics: parsed.topics?.length ? parsed.topics : defaultConfig.topics,
     aboutFeatures: parsed.aboutFeatures?.length ? parsed.aboutFeatures : defaultConfig.aboutFeatures,
     pastEvents: mergePastEvents(parsed.pastEvents),
-    problemStatements: parsed.problemStatements?.map((statement) => ({
+    challengeEdition: defaultConfig.challengeEdition,
+    problemStatements: [...statements, ...additions].map((statement) => ({
       ...statement,
       description: statement.description || "",
-    })) || defaultConfig.problemStatements,
+    })),
   };
 }
 
